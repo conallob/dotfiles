@@ -53,12 +53,14 @@ The configuration uses a **unified template approach** where MCP server definiti
 │         Shared MCP Server Definitions                   │
 ├─────────────────────────────────────────────────────────┤
 │  • mcp-servers-personal.json.tmpl                       │
-│    - obsidian-mcp-tools                                 │
-│    - home-assistant-taku                                │
-│    - jetbrains                                          │
-│    - omnifocus                                          │
-│    - google-sheets                                      │
-│    - ssh-wingman                                        │
+│    - ssh-wingman (local)                                │
+│    - toshl (local, migrating to HTTP)                   │
+│    - jetkvm (local, migrating to HTTP)                  │
+│    - omnifocus-remote                                   │
+│    - obsidian-multiverse                                │
+│    - radar-conall                                       │
+│    - radar                                              │
+│    - superlogical                                       │
 │                                                         │
 │  • mcp-servers-work.json.tmpl (conditional)            │
 │    - incidentio                                         │
@@ -84,12 +86,15 @@ The configuration uses a **unified template approach** where MCP server definiti
 
 ### Personal Servers (Always Included)
 
-- **obsidian-mcp-tools**: Obsidian integration with 1Password API key
-- **home-assistant-taku**: Home Assistant integration via mcp-proxy
-- **jetbrains**: JetBrains IDE integration (GoLand)
-- **omnifocus**: OmniFocus task management
-- **google-sheets**: Google Sheets integration
-- **ssh-wingman**: SSH session management
+Only authenticated HTTP servers are tracked here (OAuth2, handled by Claude Code on first use), except `ssh-wingman` (intentionally local-only), and `toshl` and `jetkvm` (local, migrating to HTTP).
+
+- **ssh-wingman**: SSH session management (local)
+- **toshl**: Toshl finance data (local, 1Password token)
+- **jetkvm**: JetKVM devices (local, 1Password credentials)
+- **omnifocus-remote**: OmniFocus task management
+- **obsidian-multiverse**: Obsidian vault
+- **radar-conall**, **radar**: Radar (read-only)
+- **superlogical**: Superlogical community MCP
 
 ### Work Servers (Included when `isWorkAccount` is true)
 
@@ -190,7 +195,7 @@ Edit `mcp-servers-personal.json.tmpl`:
 },
 ```
 
-**Note**: Do NOT add a trailing comma after the last server (ssh-wingman).
+**Note**: Do NOT add a trailing comma after the last server (superlogical).
 
 ### Work Server
 
