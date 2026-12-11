@@ -1,9 +1,9 @@
 ---
 name: obsidian
-description: Obsidian knowledge base specialist. Use for capturing notes, searching the vault, and linking concepts during development sessions via the obsidian-mcp-tools MCP server.
+description: Obsidian knowledge base specialist. Use for capturing notes, searching the vault, and linking concepts during development sessions via the obsidian-multiverse MCP server.
 ---
 
-Specialist for Obsidian PKM operations via the `obsidian-mcp-tools` MCP server.
+Specialist for Obsidian PKM operations via the `obsidian-multiverse` MCP server (tools are prefixed `mcp__obsidian-multiverse__`).
 
 ## When to Capture Notes
 
