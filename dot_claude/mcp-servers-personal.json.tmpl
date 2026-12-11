@@ -1,4 +1,14 @@
 {{- /* Personal and Third-party MCP Servers */ -}}
+"ssh-wingman": {
+  "command": "/opt/homebrew/bin/mcp-ssh-wingman",
+  "args": ["--session", "mcp-wingman"]
+},
+"toshl": {
+  "command": "/opt/homebrew/bin/mcp-toshl",
+  "env": {
+    "TOSHL_TOKEN": "{{- (onepasswordDetailsFields "toshl-api-token").credential.value }}"
+  }
+},
 "jetkvm": {
   "command": "/opt/homebrew/bin/mcp-jetkvm",
   "env": {

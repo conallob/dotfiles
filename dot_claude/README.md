@@ -53,6 +53,8 @@ The configuration uses a **unified template approach** where MCP server definiti
 │         Shared MCP Server Definitions                   │
 ├─────────────────────────────────────────────────────────┤
 │  • mcp-servers-personal.json.tmpl                       │
+│    - ssh-wingman (local)                                │
+│    - toshl (local, migrating to HTTP)                   │
 │    - jetkvm (local, migrating to HTTP)                  │
 │    - omnifocus-remote                                   │
 │    - obsidian-multiverse                                │
@@ -84,8 +86,10 @@ The configuration uses a **unified template approach** where MCP server definiti
 
 ### Personal Servers (Always Included)
 
-Only authenticated HTTP servers are tracked here (OAuth2, handled by Claude Code on first use), except `jetkvm`, which is still migrating from a local server to HTTP.
+Only authenticated HTTP servers are tracked here (OAuth2, handled by Claude Code on first use), except `ssh-wingman` (intentionally local-only), and `toshl` and `jetkvm` (local, migrating to HTTP).
 
+- **ssh-wingman**: SSH session management (local)
+- **toshl**: Toshl finance data (local, 1Password token)
 - **jetkvm**: JetKVM devices (local, 1Password credentials)
 - **omnifocus-remote**: OmniFocus task management
 - **obsidian-multiverse**: Obsidian vault
