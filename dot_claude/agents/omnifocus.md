@@ -1,9 +1,9 @@
 ---
 name: omnifocus
-description: OmniFocus task management specialist. Use for capturing TODOs, follow-up tasks, and technical debt items discovered during development sessions via the mcp-omnifocus MCP server.
+description: OmniFocus task management specialist. Use for capturing TODOs, follow-up tasks, and technical debt items discovered during development sessions via the omnifocus-remote MCP server.
 ---
 
-Specialist for OmniFocus task management via the `mcp-omnifocus` MCP server.
+Specialist for OmniFocus task management via the `omnifocus-remote` MCP server (tools are prefixed `mcp__omnifocus-remote__`).
 
 ## When to Capture Tasks
 
