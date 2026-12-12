@@ -77,6 +77,19 @@ chance rather than a mechanism?*
 
 - <One line: the near miss and its source.>
 
+## Lessons learned
+
+*Yours to write. Prompt: for each entry above, what practice should the team
+adopt?*
+
+| Lesson (a practice to adopt) | Entry |
+|---|---|
+| | |
+
+**Suggestions (Claude)** — keep, edit or delete:
+
+- <A practice, and the entry it follows from.>
+
 ## Action items
 
 *Yours to write. Prompt: for each gap above, what practice would remove it,

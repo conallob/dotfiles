@@ -20,6 +20,7 @@ Written by the user (Claude leaves a prompt and labeled suggestions only):
 | What went well | Specific, evidence-backed items, not generic praise. |
 | What didn't go well | One numbered entry per contributing factor, each stated as a condition or missing mechanism, with evidence from the record. |
 | Where we got lucky | Things that could have gone wrong and did not, where the outcome depended on chance rather than a mechanism. |
+| Lessons learned | Each lesson tied to a What didn't go well entry, phrased as a practice to adopt. |
 | Action items | Action, what it addresses, owner, target. Group by theme. |
 
 ## Prompts for suggestions
@@ -43,8 +44,9 @@ sourced fact, not a conclusion.
 For What went well, look for deadlines met early, fast reviews, a decision
 that avoided rework, or a workaround that held. For Where we got lucky, look
 for near misses in the record: access that arrived just before it was needed,
-a reviewer who happened to be free, a bug found by chance. For Action items,
-suggest a practice that would have removed a gap named in What didn't go well.
+a reviewer who happened to be free, a bug found by chance. For Lessons
+learned, suggest the practice each entry points to. For Action items, suggest
+a practice that would have removed a gap named in What didn't go well.
 
 ## Sources: handling notes
 

@@ -24,9 +24,10 @@ a blank outline is `references/template.md`.
 **Who writes what.** The record sections (Summary, Background and scope,
 Timeline, Impact, Technical gaps and bugs, Sources and open items) are
 straightforward to generate, so draft them in full. The reflection sections
-(What went well, What didn't go well, Where we got lucky) and Action items
-belong to the user: working through them is how the user learns from the
-project. Do not write their prose. Offer suggestions in each (see step 4).
+(What went well, What didn't go well, Where we got lucky), Lessons learned and
+Action items belong to the user: working through them is how the user learns
+from the project. Do not write their prose. Offer suggestions in each (see
+step 4).
 
 ## Workflow
 
@@ -53,15 +54,15 @@ project. Do not write their prose. Offer suggestions in each (see step 4).
    summary last so its numbers match the body. Leave its headline-factors
    sentence as a placeholder until the user has written What didn't go well.
 4. **Leave the reflection sections to the user, with suggestions.** Under
-   each of What went well, What didn't go well, Where we got lucky and Action
-   items, put a one-line prompt and a short **Suggestions (Claude)** list for
-   the user to keep, edit or delete. A suggestion is one line: the
-   observation, the dated and sourced fact behind it, and `[confirm]` where
-   the record is thin. Use the prompts in
-   `references/structure-and-factors.md`. Action-item suggestions name a
-   practice and the entry it might address, with no owner or date. Do not
-   fill the sections themselves, and do not pre-write an entry from a
-   suggestion.
+   each of What went well, What didn't go well, Where we got lucky, Lessons
+   learned and Action items, put a one-line prompt and a short **Suggestions
+   (Claude)** list for the user to keep, edit or delete. A suggestion is one
+   line: the observation, the dated and sourced fact behind it, and
+   `[confirm]` where the record is thin. Use the prompts in
+   `references/structure-and-factors.md`. Lesson and action-item suggestions
+   name a practice and the entry it addresses; action-item suggestions carry
+   no owner or date. Do not fill the sections themselves, and do not pre-write
+   an entry from a suggestion.
 5. **When the user has written their sections**, and asks, test each entry
    against the record: flag a claim the sources do not support, a sentence
    that blames, and a cause stated more firmly than the evidence allows.
@@ -105,8 +106,8 @@ freshness alert on every data feed) over one-off fixes.
 3. No sentence blames a person or guesses at motives.
 4. Every `[confirm]` marker appears in the open-items checklist.
 5. The sources section states what could not be read.
-6. The reflection sections and Action items contain only the user's text and
-   labeled Suggestions (Claude) blocks.
+6. The reflection sections, Lessons learned and Action items contain only
+   the user's text and labeled Suggestions (Claude) blocks.
 
 ## Delivery
 
