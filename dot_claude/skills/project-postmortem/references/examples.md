@@ -1,9 +1,11 @@
 # Worked examples
 
 Both examples use invented data for a fictional "billing export migration".
-They show the shape and the standard of evidence, not facts to reuse.
+They show the shape and the standard of evidence for a What didn't go well
+entry, not facts to reuse. The user writes these entries; use the examples to
+shape suggestions and to check the user's entries against.
 
-## A good contributing-factor entry
+## A good What didn't go well entry
 
 > ### 3. Review wait differed sharply between repositories
 >

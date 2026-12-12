@@ -6,7 +6,7 @@ Open items.*
 ## Summary
 
 <One sentence on where the project landed.> <Ticket counts by state.>
-Headline factors: <factor>, <factor>, <factor>.
+Headline factors: <added once What didn't go well is written>.
 
 ## Background and scope
 
@@ -41,12 +41,6 @@ Newest first.
 
 **Cost to the owner:**
 
-## Contributing factors
-
-### 1. <Factor, as a condition not a person>
-
-<Point first. Then the dated, sourced evidence.>
-
 ## Technical gaps and bugs
 
 | Gap | Ticket | Status | PRs |
@@ -59,21 +53,42 @@ Newest first.
 
 ## What went well
 
-- <Specific, evidence-backed item.>
+*Yours to write. Prompt: what worked, and what evidence shows it?*
 
-## Lessons learned
+**Suggestions (Claude)** — keep, edit or delete:
 
-| Lesson (a practice to adopt) | Factor |
-|---|---|
-| | |
+- <One line: observation, dated and sourced fact.>
+
+## What didn't go well
+
+*Yours to write. Prompt: which conditions or missing mechanisms slowed the
+project? State each as a condition, not a person, with dated evidence.*
+
+**Suggestions (Claude)** — keep, edit or delete:
+
+- <One line: observation, dated and sourced fact, `[confirm]` if thin.>
+
+## Where we got lucky
+
+*Yours to write. Prompt: what could have gone wrong and did not, because of
+chance rather than a mechanism?*
+
+**Suggestions (Claude)** — keep, edit or delete:
+
+- <One line: the near miss and its source.>
 
 ## Action items
 
-Owners are proposals. Targets appear only where the record states one.
+*Yours to write. Prompt: for each gap above, what practice would remove it,
+who owns it and by when?*
 
-| Theme | Action | Addresses | Proposed owner | Target |
+| Theme | Action | Addresses | Owner | Target |
 |---|---|---|---|---|
 | | | | | |
+
+**Suggestions (Claude)** — keep, edit or delete (no owners or dates):
+
+- <A practice, and the entry it might address.>
 
 ## Sources and open items
 
