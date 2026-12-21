@@ -1,0 +1,20 @@
+{{- /*
+  Per-host ssh config from the 1Password item "ssh host configs" (vault
+  Automation): one text field per fragment, labelled with the fragment's
+  filename. Fragments are joined in label order under a "# label" header.
+  The hostnames stay in 1Password because this repository is public.
+
+  Sorted before 99-default, which is included last by ~/.ssh/config.
+*/ -}}
+{{- $frags := dict -}}
+{{- range $field := (onepasswordDetailsFields "fpxdtd6i5dhwh52lpuczfawbse") -}}
+{{-   $value := index $field "value" | default "" | trim -}}
+{{-   if $value -}}
+{{-     $_ := set $frags $field.label $value -}}
+{{-   end -}}
+{{- end -}}
+{{ range $label, $body := $frags -}}
+# {{ $label }}
+{{ $body }}
+
+{{ end -}}
