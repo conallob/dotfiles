@@ -13,10 +13,10 @@ cp "$repo_dir/cloud/CLAUDE.md" ~/.claude/CLAUDE.md || echo "setup: could not ins
 git config --global --get-all include.path | grep -qxF "$repo_dir/cloud/gitconfig.claude-ai" \
   || git config --global --add include.path "$repo_dir/cloud/gitconfig.claude-ai" \
   || echo "setup: could not include gitconfig.claude-ai"
-bashrc_line=". \"$repo_dir/cloud/bashenv.claude-ai\""
+bashrc_line=". \"$repo_dir/claude-code-env.sh\""
 grep -qxF "$bashrc_line" ~/.bashrc 2>/dev/null \
   || echo "$bashrc_line" >> ~/.bashrc \
-  || echo "setup: could not hook bashenv.claude-ai into ~/.bashrc"
+  || echo "setup: could not hook claude-code-env.sh into ~/.bashrc"
 
 # Register the clone itself as a local marketplace. Adding conallob/dotfiles from
 # GitHub would also clone its submodules, including the private dot_ssh, and fail.
@@ -25,9 +25,10 @@ if command -v claude >/dev/null 2>&1 \
   && claude plugin install conall@conallob-dotfiles; then
   echo "setup: installed conall@conallob-dotfiles"
 else
-  echo "setup: plugin install failed, copying skills into ~/.claude/skills instead"
-  mkdir -p ~/.claude/skills
+  echo "setup: plugin install failed, copying skills and commands into ~/.claude instead"
+  mkdir -p ~/.claude/skills ~/.claude/commands
   cp -rL "$repo_dir/dot_claude/skills/." ~/.claude/skills/ || echo "setup: could not copy skills"
+  cp -rL "$repo_dir/dot_claude/commands/." ~/.claude/commands/ || echo "setup: could not copy commands"
 fi
 
 exit 0

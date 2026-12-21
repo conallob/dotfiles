@@ -1,24 +1,4 @@
 {{- /* Personal and Third-party MCP Servers */ -}}
-{{- /* Remove Obsidian Local MCP server, once the HTTP verison is up and running */ -}}
-"obsidian-mcp-tools-local": {
-  "command": "/Users/{{- .chezmoi.username -}}/Documents/Multiverse/.obsidian/plugins/mcp-tools/bin/mcp-server",
-  "env": {
-    "OBSIDIAN_API_KEY": "{{- (onepasswordDetailsFields "xe6ncd3wlggzxt6lq7zv3mduly").credential.value }}"
-  }
-},
-"obsidian-mcp-tools": {
-  "url": "{{- (onepasswordDetailsFields "xe6ncd3wlggzxt6lq7zv3mduly").hostname.value }}",
-  "headers": {
-    "Authorization": "Bearer {{ (onepasswordDetailsFields "xe6ncd3wlggzxt6lq7zv3mduly").credential.value }}"
-  }
-},
-"omnifocus": {
-  "command": "/opt/homebrew/bin/mcp-omnifocus",
-  "args": [
-    "-scripts", "/opt/homebrew/share/mcp-omnifocus",
-    "-cache-ttl", "60"
-  ]
-},
 "ssh-wingman": {
   "command": "/opt/homebrew/bin/mcp-ssh-wingman",
   "args": ["--session", "mcp-wingman"]
@@ -32,9 +12,30 @@
 "jetkvm": {
   "command": "/opt/homebrew/bin/mcp-jetkvm",
   "env": {
-    "JETKVM_HOST": "{{- (onepasswordDetailsFields "iezautmwtooqxovmvtkssl5z4a").hostname.value }}",
-    "JETKVM_PASSWORD": "{{- (onepasswordDetailsFields "iezautmwtooqxovmvtkssl5z4a").credential.value }}"
+    "JETKVM_DEVICES": "homelab-ctrl-1,homelab-ctrl-2,homelab-ctrl-3",
+    "JETKVM_HOMELAB_CTRL_1_HOST": "{{- (onepasswordDetailsFields "iezautmwtooqxovmvtkssl5z4a" "fl33eg5ivoh6lbdazliyisrg54").hostname.value }}",
+    "JETKVM_HOMELAB_CTRL_1_PASSWORD": "{{- (onepasswordDetailsFields "iezautmwtooqxovmvtkssl5z4a" "fl33eg5ivoh6lbdazliyisrg54").credential.value }}",
+    "JETKVM_HOMELAB_CTRL_2_HOST": "{{- (onepasswordDetailsFields "lmpnjnmjeiod65us6lllqyt3rm" "fl33eg5ivoh6lbdazliyisrg54").hostname.value }}",
+    "JETKVM_HOMELAB_CTRL_2_PASSWORD": "{{- (onepasswordDetailsFields "lmpnjnmjeiod65us6lllqyt3rm" "fl33eg5ivoh6lbdazliyisrg54").credential.value }}",
+    "JETKVM_HOMELAB_CTRL_3_HOST": "{{- (onepasswordDetailsFields "mfl67luikesid6znykliffhsvu" "fl33eg5ivoh6lbdazliyisrg54").hostname.value }}",
+    "JETKVM_HOMELAB_CTRL_3_PASSWORD": "{{- (onepasswordDetailsFields "mfl67luikesid6znykliffhsvu" "fl33eg5ivoh6lbdazliyisrg54").credential.value }}"
   }
+},
+"omnifocus-remote": {
+  "type": "http",
+  "url": "https://omnifocus.conall.dev/mcp"
+},
+"obsidian-multiverse": {
+  "type": "http",
+  "url": "https://obsidian.conall.dev/"
+},
+"radar-conall": {
+  "type": "http",
+  "url": "https://radar.conall.dev/mcp-readonly"
+},
+"radar": {
+  "type": "http",
+  "url": "https://radar.lab.taku.ie/mcp-readonly"
 },
 "superlogical": {
   "type": "http",

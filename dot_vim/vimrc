@@ -184,6 +184,8 @@ augroup TransparentBackground
     autocmd ColorScheme * hi EndOfBuffer guibg=NONE ctermbg=NONE
     autocmd ColorScheme * hi Folded guibg=NONE ctermbg=NONE
     autocmd ColorScheme * hi VertSplit guibg=NONE ctermbg=NONE
+    " gruvbox's grey comments wash out over a busy terminal background image; use a lighter grey
+    autocmd ColorScheme * hi Comment guifg=#bdae93 ctermfg=144
 augroup END
 
 " Apply transparency immediately for current session
@@ -194,6 +196,7 @@ hi SignColumn guibg=NONE ctermbg=NONE
 hi EndOfBuffer guibg=NONE ctermbg=NONE
 hi Folded guibg=NONE ctermbg=NONE
 hi VertSplit guibg=NONE ctermbg=NONE
+hi Comment guifg=#bdae93 ctermfg=144
 
 " ============================================================================
 " LSP Configuration
@@ -235,6 +238,11 @@ augroup END
 let g:lsp_diagnostics_enabled = 1
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_diagnostics_virtual_text_enabled = 1
+" Draw diagnostics at the end of the offending line. The default places them on their own
+" row above/below it, which pushes the rest of the buffer around and overlaps the next lines.
+let g:lsp_diagnostics_virtual_text_align = 'after'
+let g:lsp_diagnostics_virtual_text_padding_left = 2
+let g:lsp_diagnostics_virtual_text_wrap = 'truncate'
 let g:lsp_diagnostics_signs_enabled = 1
 let g:lsp_document_highlight_enabled = 1
 let g:lsp_fold_enabled = 0
@@ -251,6 +259,25 @@ let g:lsp_settings = {
 \    }
 \  }
 \}
+
+" Quiet diagnostic colours: coloured text and an undercurl instead of solid red blocks (the
+" default links these groups to Error, which fills the background). Re-applied on every
+" :colorscheme because gruvbox resets them.
+function! s:LspDiagnosticColors() abort
+  hi LspErrorVirtualText       guifg=#fb4934 guibg=NONE ctermfg=167 ctermbg=NONE gui=italic cterm=NONE
+  hi LspWarningVirtualText     guifg=#fabd2f guibg=NONE ctermfg=214 ctermbg=NONE gui=italic cterm=NONE
+  hi LspInformationVirtualText guifg=#83a598 guibg=NONE ctermfg=109 ctermbg=NONE gui=italic cterm=NONE
+  hi LspHintVirtualText        guifg=#8ec07c guibg=NONE ctermfg=108 ctermbg=NONE gui=italic cterm=NONE
+  hi LspErrorHighlight         guifg=NONE guibg=NONE ctermfg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#fb4934
+  hi LspWarningHighlight       guifg=NONE guibg=NONE ctermfg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#fabd2f
+  hi LspInformationHighlight   guifg=NONE guibg=NONE ctermfg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#83a598
+  hi LspHintHighlight          guifg=NONE guibg=NONE ctermfg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#8ec07c
+endfunction
+augroup lsp_diagnostic_colors
+  autocmd!
+  autocmd ColorScheme * call s:LspDiagnosticColors()
+augroup END
+call s:LspDiagnosticColors()
 
 " Diagnostic signs
 let g:lsp_diagnostics_signs_error = {'text': '✗'}

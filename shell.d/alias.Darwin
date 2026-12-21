@@ -39,3 +39,131 @@ ghostty-transparency() {
     echo "⚠️  Grant Accessibility access, or: open a split (cmd+d), reload (cmd+shift+,), close split (cmd+w)."
   fi
 }
+
+# Snapshot the screen and scrollback of every open Ghostty terminal (all windows, tabs, splits).
+#
+#   ghostty-snapshot [-t] [dest]
+#
+# dest defaults to ~/.local/state/ghostty-snapshots/<YYYYMMDDTHHMMSS>/. Writes one ttysNNN.txt per
+# terminal plus manifest.tsv (tty, working directory, title). -t also writes
+# ~/Desktop/ghostty-snapshots-<timestamp>.tar.xz (never overwritten, checked with xz -t); the
+# directory is kept. Directories are 0700 and files 0600, since scrollback often holds secrets.
+# Returns non-zero if any terminal failed (the rest are still captured).
+#
+# Mechanism (Ghostty 1.4.0, macos-applescript on): `write_screen_file:copy,plain` writes a 0600
+# temp file and puts its *path* on the clipboard, so the clipboard is used as a mailbox and
+# restored afterwards. write_screen_file is used rather than write_scrollback_file, which silently
+# does nothing on the alternate screen. It does not change focus or touch the running process.
+#
+# Limits:
+#  - Alternate-screen apps (vim, less, tmux, probably Claude Code) yield only what they show,
+#    not the shell history behind them.
+#  - Closed tabs, cleared scrollback and anything beyond scrollback-limit-bytes are gone.
+#  - Do not copy or select text while it runs (copy-on-select = clipboard races the mailbox).
+#  - Image or file clipboard contents may not survive the restore.
+#
+# The body is a subshell so that `umask 077` and `exit` cannot leak into the interactive shell.
+# shellcheck disable=SC3033  # hyphenated name is fine in bash/zsh
+ghostty-snapshot() (
+  umask 077
+  want_tar=0
+  case "${1:-}" in
+    -t) want_tar=1; shift ;;
+    -*) echo "usage: ghostty-snapshot [-t] [dest]" >&2; exit 2 ;;
+  esac
+
+  ts=$(date +%Y%m%dT%H%M%S)
+  dest="${1:-$HOME/.local/state/ghostty-snapshots/$ts}"
+  tarball="$HOME/Desktop/ghostty-snapshots-$ts.tar.xz"
+
+  if [ "$(osascript -e 'application "Ghostty" is running' 2>/dev/null)" != "true" ]; then
+    echo "ghostty-snapshot: Ghostty is not running" >&2
+    exit 1
+  fi
+  if [ "$want_tar" = 1 ] && { [ -e "$tarball" ] || [ -L "$tarball" ]; }; then
+    echo "ghostty-snapshot: refusing to overwrite $tarball" >&2
+    exit 1
+  fi
+  mkdir -p "$dest" || exit 1
+  dest=$(cd "$dest" && pwd -P) || exit 1
+
+  echo "ghostty-snapshot: using the clipboard; do not copy or select text until done" >&2
+  rc=0
+  osascript - "$dest" <<'EOF' || rc=1
+on run argv
+  set destDir to item 1 of argv
+  set sep to character id 9 -- not `tab`: inside tell "Ghostty" that is Ghostty's tab class
+  set savedClip to missing value
+  try
+    set savedClip to the clipboard as record
+  end try
+  set failed to 0
+
+  tell application "Ghostty" to set allTerminals to terminals
+  repeat with t in allTerminals
+    set theTerm to contents of t
+    set ttyPath to "unknown"
+    try
+      -- Clear first, so a no-op can't reuse the previous terminal's path
+      set the clipboard to ""
+      tell application "Ghostty"
+        set ttyPath to tty of theTerm
+        set details to my clean(ttyPath) & sep & my clean(working directory of theTerm) & sep & my clean(name of theTerm)
+        perform action "write_screen_file:copy,plain" on theTerm
+      end tell
+      -- Wait for the path to arrive on the clipboard (up to ~2s)
+      set tmpFile to ""
+      repeat 20 times
+        try
+          set tmpFile to the clipboard as text
+        end try
+        if tmpFile starts with "/" then exit repeat
+        delay 0.1
+      end repeat
+      if tmpFile does not start with "/" then error "no file written"
+      set target to destDir & "/" & (do shell script "basename " & quoted form of ttyPath) & ".txt"
+      do shell script "mv " & quoted form of tmpFile & " " & quoted form of target & " && chmod 600 " & quoted form of target
+      -- Ghostty gives each temp file its own directory under $TMPDIR; it is empty now
+      do shell script "rmdir \"$(dirname " & quoted form of tmpFile & ")\" 2>/dev/null || true"
+      do shell script "printf '%s\\n' " & quoted form of details & " >> " & quoted form of (destDir & "/manifest.tsv")
+    on error errMsg
+      set failed to failed + 1
+      log "FAILED " & ttyPath & ": " & errMsg
+    end try
+  end repeat
+
+  -- Clear first: if the clipboard started empty, nothing is restored and it must not keep a path
+  set the clipboard to ""
+  if savedClip is not missing value then
+    try
+      set the clipboard to savedClip
+    end try
+  end if
+  if failed > 0 then error (failed as text) & " terminal(s) failed" number 1
+end run
+
+on clean(s)
+  set oldDelims to AppleScript's text item delimiters
+  set AppleScript's text item delimiters to {character id 9, linefeed, return}
+  set parts to text items of (s as text)
+  set AppleScript's text item delimiters to " "
+  set s to parts as text
+  set AppleScript's text item delimiters to oldDelims
+  return s
+end clean
+EOF
+
+  if [ "$want_tar" = 1 ]; then
+    if tar -C "$(dirname "$dest")" -cJf "$tarball" "$(basename "$dest")" && xz -t "$tarball"; then
+      echo "ghostty-snapshot: wrote $tarball" >&2
+    else
+      echo "ghostty-snapshot: tarball failed" >&2
+      rc=1
+    fi
+  fi
+
+  n=0
+  [ -f "$dest/manifest.tsv" ] && n=$(wc -l < "$dest/manifest.tsv" | tr -d ' ')
+  echo "ghostty-snapshot: $n terminal(s) saved to $dest" >&2
+  exit "$rc"
+)
