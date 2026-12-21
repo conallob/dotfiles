@@ -1,0 +1,20 @@
+{{- /*
+  Public keys allowed to log in to this host, from the 1Password item
+  "ssh authorized_keys" (vault Automation): one text field per key.
+
+  Built from onepasswordDetailsFields, not onepasswordDocument, because the
+  Linux hosts run chezmoi in 1Password Connect mode, where documents are
+  unavailable. Fields are re-keyed by label so the order is stable and does
+  not depend on the random field IDs 1Password assigns. cernio_pub is a
+  standalone public key, not an authorized_keys entry, so it is skipped.
+*/ -}}
+{{- $keys := dict -}}
+{{- range $field := (onepasswordDetailsFields "br7vjpgzcpmjp23unolujw2co4") -}}
+{{-   $value := index $field "value" | default "" | trim -}}
+{{-   if and $value (ne $field.label "cernio_pub") -}}
+{{-     $_ := set $keys $field.label $value -}}
+{{-   end -}}
+{{- end -}}
+{{ range $label, $key := $keys -}}
+{{ $key }}
+{{ end -}}

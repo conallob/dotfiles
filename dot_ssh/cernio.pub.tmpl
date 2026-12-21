@@ -1,0 +1,15 @@
+{{- /*
+  Public half of the key used for the iocoop console service (the
+  out-of-band serial console of metis), from the "cernio_pub" field of the
+  1Password item "ssh authorized_keys". Despite living in that item, it is a
+  client identity, not an authorized_keys entry; private_authorized_keys.tmpl
+  skips it. Referenced by a "Host metis-oob" block in "ssh host configs" via
+  IdentityFile + IdentitiesOnly, so ssh asks the 1Password SSH agent for the
+  matching private key. Fields are looked up by label because
+  onepasswordDetailsFields keys them by the random field ID.
+*/ -}}
+{{- range $field := (onepasswordDetailsFields "br7vjpgzcpmjp23unolujw2co4") -}}
+{{-   if eq $field.label "cernio_pub" -}}
+{{ index $field "value" | default "" | trim }}
+{{ end -}}
+{{- end -}}
