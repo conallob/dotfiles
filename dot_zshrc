@@ -39,6 +39,9 @@ export ENABLE_LSP_TOOLS=1
 source $(chezmoi source-path)/dot_zsh/zshrc.$(uname -s)
 
 # Shell agnostic variables and aliases
+#
+# Source the files chezmoi deployed to ~/shell.d, not the ones in the chezmoi source
+# directory: env and env.Darwin are templates (.tmpl) there and only exist rendered in ~/shell.d.
 
-source $(chezmoi source-path)/shell.d/env
-source $(chezmoi source-path)/shell.d/alias
+source "${HOME}/shell.d/env"
+source "${HOME}/shell.d/alias"
