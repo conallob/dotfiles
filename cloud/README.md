@@ -43,8 +43,14 @@ which would leave gpg to choose the signing key.
 
 To capture Claude Code sessions with [Atuin Threads](https://docs.atuin.sh/latest/ai/threads/) and sync
 them end to end encrypted, save `ATUIN_USERNAME`, `ATUIN_PASSWORD` and `ATUIN_ENCRYPTION_KEY` as secrets
-on the environment, allow Atuin's sync host in its network policy, and have the setup script install
-`atuin`. The `conall` plugin's SessionStart hook (`plugins/conall/hooks/atuin-threads.sh`) then runs
+on the environment, allow `api.atuin.sh` and `hub.atuin.sh` in its network policy, and have the setup script
+install `atuin` with `cloud/install-atuin.sh`, a checksum-verified download of the latest release:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/conallob/dotfiles/main/cloud/install-atuin.sh | bash || echo "atuin install failed; continuing" >&2
+```
+
+The `conall` plugin's SessionStart hook (`plugins/conall/hooks/atuin-threads.sh`) then runs
 `atuin login` (a no-op once signed in) and `atuin threads setup claude-code --yes`. It skips quietly
 when `atuin` or any of the three is missing. Atuin has no token login, so an Atuin API token isn't used.
 
