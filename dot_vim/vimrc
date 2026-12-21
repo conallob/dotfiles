@@ -184,6 +184,8 @@ augroup TransparentBackground
     autocmd ColorScheme * hi EndOfBuffer guibg=NONE ctermbg=NONE
     autocmd ColorScheme * hi Folded guibg=NONE ctermbg=NONE
     autocmd ColorScheme * hi VertSplit guibg=NONE ctermbg=NONE
+    " gruvbox's grey comments wash out over a busy terminal background image; use a lighter grey
+    autocmd ColorScheme * hi Comment guifg=#bdae93 ctermfg=144
 augroup END
 
 " Apply transparency immediately for current session
@@ -194,6 +196,7 @@ hi SignColumn guibg=NONE ctermbg=NONE
 hi EndOfBuffer guibg=NONE ctermbg=NONE
 hi Folded guibg=NONE ctermbg=NONE
 hi VertSplit guibg=NONE ctermbg=NONE
+hi Comment guifg=#bdae93 ctermfg=144
 
 " ============================================================================
 " LSP Configuration
