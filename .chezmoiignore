@@ -14,3 +14,6 @@ cloud
 {{ if ne .chezmoi.os "darwin" -}}
 Library
 {{ end -}}
+
+# Operator scripts run from the repo checkout, not deployed to $HOME
+ssh-distribute-keys.sh
