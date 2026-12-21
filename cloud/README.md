@@ -41,6 +41,13 @@ the harness's signing stays in place. If the keyring holds several secret keys, 
 listed wins. Use a primary-only key: the lookup reads primary fingerprints only, so avoid subkeys,
 which would leave gpg to choose the signing key.
 
+To capture Claude Code sessions with [Atuin Threads](https://docs.atuin.sh/latest/ai/threads/) and sync
+them end to end encrypted, save `ATUIN_USERNAME`, `ATUIN_PASSWORD` and `ATUIN_ENCRYPTION_KEY` as secrets
+on the environment, allow Atuin's sync host in its network policy, and have the setup script install
+`atuin`. The `conall` plugin's SessionStart hook (`plugins/conall/hooks/atuin-threads.sh`) then runs
+`atuin login` (a no-op once signed in) and `atuin threads setup claude-code --yes`. It skips quietly
+when `atuin` or any of the three is missing. Atuin has no token login, so an Atuin API token isn't used.
+
 The clone is deliberately shallow and submodule-free. Adding `conallob/dotfiles` from GitHub as a
 marketplace would also clone the private `dot_ssh` submodule, which a cloud VM can't read.
 
