@@ -22,7 +22,7 @@ Claude Code rewrites `~/.claude/settings.json` itself (permissions, plugins it i
 - `$schema` and `alwaysThinkingEnabled`: set only when the file has no value, so a change made in the app sticks.
 - Everything else (`permissions`, `model`, ...) is left as the app wrote it.
 
-Removing an entry from the script does not remove it from the live file; delete it there by hand. An existing file that is not valid JSON makes `chezmoi apply` fail rather than overwrite it.
+Removing an entry from the script does not remove it from the live file. To retire a plugin or marketplace, add its key to `RETIRED_PLUGINS` or `RETIRED_MARKETPLACES` at the top of the script; those keys are deleted from the live file on every apply. An existing file that is not valid JSON makes `chezmoi apply` fail rather than overwrite it.
 
 Preview with `chezmoi diff ~/.claude/settings.json`, or the full result with `chezmoi cat ~/.claude/settings.json`.
 
