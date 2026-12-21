@@ -13,11 +13,17 @@
 #   not listed here are kept.
 # - $schema and alwaysThinkingEnabled: set only when the file has no value, so
 #   a change made in the app sticks.
-# - Removing an entry from this file does NOT remove it from the live file;
-#   delete it there by hand.
+# - Removing an entry from this file does NOT remove it from the live file.
+#   To retire one, add its key to RETIRED_PLUGINS or RETIRED_MARKETPLACES below,
+#   which are deleted from the live file on every apply.
 #
 # https://www.chezmoi.io/user-guide/manage-different-types-of-file/#manage-part-but-not-all-of-a-file
 set -euo pipefail
+
+# Keys that earlier versions of this file (or hand edits) left in the live file and that
+# have been replaced; deleted before the managed entries are merged in.
+RETIRED_PLUGINS='["obsidian@obsidian-skills"]'
+RETIRED_MARKETPLACES='["obsidian-skills"]'
 
 MANAGED=$(mktemp)
 trap 'rm -f "$MANAGED"' EXIT
@@ -129,9 +135,11 @@ INPUT=$(cat)
 [ -z "$INPUT" ] && INPUT="{}"
 echo "$INPUT" | jq --indent 2 \
   --slurpfile managed "$MANAGED" \
+  --argjson retired_plugins "$RETIRED_PLUGINS" \
+  --argjson retired_marketplaces "$RETIRED_MARKETPLACES" \
   '$managed[0] as $m
    | {"$schema": "https://json.schemastore.org/claude-code-settings.json", "alwaysThinkingEnabled": false} + .
-   | .enabledPlugins = ((.enabledPlugins // {}) + $m.enabledPlugins)
-   | .extraKnownMarketplaces = ((.extraKnownMarketplaces // {}) + $m.extraKnownMarketplaces)
+   | .enabledPlugins = (((.enabledPlugins // {}) | del(.[$retired_plugins[]])) + $m.enabledPlugins)
+   | .extraKnownMarketplaces = (((.extraKnownMarketplaces // {}) | del(.[$retired_marketplaces[]])) + $m.extraKnownMarketplaces)
    | .env = ((.env // {}) + $m.env)
    | .hooks = ((.hooks // {}) + $m.hooks)'
