@@ -9,6 +9,8 @@
 # The environment's network must also allow Atuin's sync host.
 #
 # Always exits 0 so it never blocks a session. `atuin login` is a no-op once signed in.
+# Failures log the first line of atuin's output, which holds the reason (the last line is a source
+# location).
 [ "${CLAUDE_CODE_REMOTE:-}" = true ] || exit 0
 
 if ! command -v atuin >/dev/null 2>&1; then
@@ -22,11 +24,11 @@ fi
 
 # Capture is only useful if it can sync, since the VM is discarded, so sign in first.
 if ! out=$(timeout 60 atuin login -u "$ATUIN_USERNAME" </dev/null 2>&1); then
-  echo "atuin-threads hook: atuin login failed: $(printf '%s' "$out" | tail -n 1)" >&2
+  echo "atuin-threads hook: atuin login failed: $(printf '%s' "$out" | head -n 1)" >&2
   exit 0
 fi
 if ! out=$(timeout 60 atuin threads setup claude-code --yes </dev/null 2>&1); then
-  echo "atuin-threads hook: atuin threads setup failed: $(printf '%s' "$out" | tail -n 1)" >&2
+  echo "atuin-threads hook: atuin threads setup failed: $(printf '%s' "$out" | head -n 1)" >&2
   exit 0
 fi
 echo "atuin-threads hook: signed in and capturing Claude Code threads" >&2
