@@ -54,6 +54,14 @@ The `conall` plugin's SessionStart hook (`plugins/conall/hooks/atuin-threads.sh`
 `atuin login` (a no-op once signed in) and `atuin threads setup claude-code --yes`. It skips quietly
 when `atuin` or any of the three is missing. Atuin has no token login, so an Atuin API token isn't used.
 
+**Known limitation: 2FA.** If the Atuin account has two-factor authentication enabled, the hook's
+`atuin login` fails with `A two-factor code is required` and thread capture stays off for the session.
+A TOTP code expires in about 30 seconds, so it can't be saved as a secret, and Atuin offers no
+unattended credential for 2FA accounts. This is requested upstream in
+[atuinsh/atuin#5042](https://github.com/atuinsh/atuin/issues/5042) and tracked here in
+[conallob/dotfiles#127](https://github.com/conallob/dotfiles/issues/127). Until then, use an account
+without 2FA for this hook.
+
 The clone is deliberately shallow and submodule-free. Adding `conallob/dotfiles` from GitHub as a
 marketplace would also clone the private `dot_ssh` submodule, which a cloud VM can't read.
 
